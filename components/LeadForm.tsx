@@ -390,13 +390,6 @@ const LeadForm: React.FC = () => {
                   <div className="lead-blob absolute top-1/3 left-1/3 w-52 h-52 bg-violet-400/25 [animation-delay:-11s]" />
 
                   <div className="relative">
-                    <motion.div
-                      animate={{ rotate: [0, 8, -6, 0], y: [0, -6, 0] }}
-                      transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                      className="w-16 h-16 rounded-2xl glass-pill flex items-center justify-center mb-7 shadow-[0_0_35px_rgba(139,92,246,0.35)]"
-                    >
-                      <Sparkles className="text-violet-500" size={28} />
-                    </motion.div>
                     <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">{t.panelTitle}</h3>
                     <p className="text-slate-600 leading-relaxed mb-8">{t.panelDesc}</p>
 
