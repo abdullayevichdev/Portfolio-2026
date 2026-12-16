@@ -10,6 +10,7 @@ import About from './components/About';
 import Certificates from './components/Certificates';
 import Skills from './components/Skills';
 import Footer from './components/Footer';
+import LeadForm from './components/LeadForm';
 import Marquee from './components/Marquee';
 import { GlobalEffects } from './components/Animations';
 
@@ -35,6 +36,7 @@ function App() {
           <About />
           <Certificates />
           <Skills />
+          <LeadForm />
         </main>
         <Footer />
       </div>

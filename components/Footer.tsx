@@ -9,7 +9,7 @@ const Footer: React.FC = () => {
   const t = translations[language].footer;
 
   return (
-    <footer id="contact" className="glass-nav rounded-t-[3rem] pt-20 pb-10 relative z-10 mt-12 overflow-hidden">
+    <footer id="footer" className="glass-nav rounded-t-[3rem] pt-20 pb-10 relative z-10 mt-12 overflow-hidden">
       <div className="absolute -top-px left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-sky-400 to-transparent shadow-[0_0_20px_rgba(56,189,248,0.9)]"></div>
       <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-r from-sky-400/20 via-violet-400/20 to-pink-400/20 blur-3xl rounded-full pointer-events-none"></div>
       <div className="container mx-auto px-6">
@@ -56,16 +56,14 @@ const Footer: React.FC = () => {
           {/* Newsletter / Form */}
           <div className="space-y-4">
             <h4 className="text-lg font-semibold text-slate-800">{t.messageTitle}</h4>
-             <form className="flex flex-col gap-2" onSubmit={(e) => e.preventDefault()}>
-                <input 
-                    type="email" 
-                    placeholder={t.emailPlaceholder}
-                    className="glass-pill rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400/60 focus:shadow-[0_0_25px_rgba(56,189,248,0.45)] transition-shadow text-slate-800 placeholder-slate-400"
-                />
-                <button className="btn-glow text-white py-3 rounded-xl text-sm font-bold transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer">
-                    {t.sendBtn}
-                </button>
-             </form>
+             <p className="text-slate-600 text-sm leading-relaxed">{t.leadCtaDesc}</p>
+             <a
+                href="#contact"
+                className="btn-glow group text-white py-3 px-5 rounded-xl text-sm font-bold transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer inline-flex items-center justify-center gap-2 w-full"
+             >
+                {t.leadCta}
+                <Send size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+             </a>
           </div>
         </div>
 
