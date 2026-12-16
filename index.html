@@ -197,6 +197,59 @@
       .text-glow { text-shadow: 0 0 20px rgba(255, 255, 255, 0.4); }
       .perspective-1000 { perspective: 1000px; }
 
+      /* ===== Lead form: liquid glass fields ===== */
+      .lead-field {
+        background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.32));
+        backdrop-filter: blur(14px) saturate(170%);
+        -webkit-backdrop-filter: blur(14px) saturate(170%);
+        border: 1px solid rgba(255,255,255,0.85);
+        box-shadow: inset 0 1px 0 #fff, inset 0 -8px 16px rgba(255,255,255,0.18), 0 6px 22px -12px rgba(31,38,135,0.25);
+        transition: box-shadow .45s var(--ease-liquid), border-color .45s var(--ease-liquid), background .45s var(--ease-liquid), transform .45s var(--ease-liquid);
+      }
+      .lead-field:hover { border-color: rgba(var(--sky), 0.35); }
+      .lead-field.is-focused {
+        background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.5));
+        border-color: rgba(var(--sky), 0.55);
+        box-shadow: inset 0 1px 0 #fff, 0 0 0 4px rgba(var(--sky), 0.14), 0 0 34px -4px rgba(var(--violet), 0.45), 0 14px 34px -14px rgba(var(--sky), 0.55);
+        transform: translateY(-1px);
+      }
+      .lead-field.is-error {
+        border-color: rgba(244, 63, 94, 0.55);
+        box-shadow: inset 0 1px 0 #fff, 0 0 0 4px rgba(244, 63, 94, 0.1), 0 0 26px -6px rgba(244, 63, 94, 0.45);
+      }
+
+      /* Consent + submit bar: flowing liquid gradient */
+      .lead-consent {
+        isolation: isolate;
+        background:
+          linear-gradient(120deg, rgba(var(--sky),0.16), rgba(var(--violet),0.14) 45%, rgba(var(--pink),0.16)) padding-box,
+          linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.35)) padding-box,
+          linear-gradient(120deg, rgba(var(--sky),0.8), rgba(255,255,255,0.9) 40%, rgba(var(--pink),0.8)) border-box;
+        border: 1.5px solid transparent;
+        background-size: 200% 100%, 100% 100%, 200% 100%;
+        animation: gradientPan 8s ease infinite;
+        backdrop-filter: blur(18px) saturate(180%);
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 18px 40px -20px rgba(var(--violet), 0.55);
+        transition: box-shadow .5s var(--ease-liquid);
+      }
+      .lead-consent::before {
+        content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+        background: radial-gradient(60% 120% at 0% 50%, rgba(var(--sky),0.25), transparent 60%);
+        opacity: 0; transition: opacity .6s var(--ease-liquid);
+      }
+      .lead-consent.is-on { box-shadow: inset 0 1px 0 #fff, 0 0 0 4px rgba(var(--violet),0.1), 0 22px 50px -18px rgba(var(--violet), 0.7), 0 0 60px -20px rgba(var(--pink), 0.6); }
+      .lead-consent.is-on::before { opacity: 1; }
+      .lead-consent.is-error { box-shadow: inset 0 1px 0 #fff, 0 0 0 4px rgba(244,63,94,0.12), 0 0 30px -8px rgba(244,63,94,0.5); }
+
+      /* Morphing liquid blobs inside the info panel */
+      .lead-blob {
+        border-radius: 42% 58% 61% 39% / 45% 39% 61% 55%;
+        filter: blur(40px);
+        pointer-events: none;
+        animation: liquidMorph 14s var(--ease-liquid) infinite alternate, drift3 18s ease-in-out infinite alternate;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       }
