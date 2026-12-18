@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   User, Phone, MessageSquare, Send, Check, Loader2, ShieldCheck, Clock, Sparkles,
   AlertCircle, RotateCcw, X, FileText, Lock, ArrowUpRight,
@@ -306,19 +306,6 @@ const LeadForm: React.FC = () => {
     consent: touched.consent && !valid.consent ? t.errors.consent : undefined,
   };
 
-  // Card tilt + spotlight following pointer
-  const mx = useMotionValue(0.5);
-  const my = useMotionValue(0.5);
-  const rx = useSpring(useTransform(my, [0, 1], [3, -3]), { stiffness: 150, damping: 20 });
-  const ry = useSpring(useTransform(mx, [0, 1], [-3, 3]), { stiffness: 150, damping: 20 });
-  const onCardMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width);
-    my.set((e.clientY - r.top) / r.height);
-  };
-  const onCardLeave = () => { mx.set(0.5); my.set(0.5); };
-
   const reset = () => {
     setTopic(null); setName(''); setPhone(''); setMessage(''); setConsent(false);
     setTouched({ name: false, phone: false, consent: false });
@@ -370,24 +357,17 @@ const LeadForm: React.FC = () => {
         <SectionHeading tag={t.tag} title={t.title} subtitle={t.subtitle} icon={<Send size={12} />} />
 
         <FadeUp>
-          <div className="perspective-1000 max-w-6xl mx-auto">
-            <motion.div
-              onPointerMove={onCardMove}
-              onPointerLeave={onCardLeave}
-              style={{ rotateX: rx, rotateY: ry }}
-              className="relative rounded-[2.25rem] sm:rounded-[2.75rem]"
-            >
-              {/* Outer glow + rotating ring */}
-              <div className="absolute -inset-4 rounded-[3rem] bg-gradient-to-tr from-sky-400/30 via-violet-500/25 to-pink-500/30 blur-3xl opacity-80 animate-pulse-slow pointer-events-none" />
+          <div className="max-w-6xl mx-auto">
+            <div className="relative rounded-[2.25rem] sm:rounded-[2.75rem]">
+              {/* Outer glow + ring */}
+              <div className="absolute -inset-4 rounded-[3rem] bg-gradient-to-tr from-sky-400/30 via-violet-500/25 to-pink-500/30 blur-3xl opacity-80 pointer-events-none" />
               <div className="glow-ring -inset-[2px] rounded-[2.35rem] sm:rounded-[2.85rem]" />
-              <div className="glow-ring -inset-[2px] rounded-[2.35rem] sm:rounded-[2.85rem] blur-lg opacity-60" />
 
               <div className="glass-card relative rounded-[2.25rem] sm:rounded-[2.75rem] overflow-hidden grid lg:grid-cols-[0.85fr_1.15fr]">
                 {/* ---------- Left info panel ---------- */}
                 <div className="relative p-7 sm:p-10 lg:p-12 overflow-hidden border-b lg:border-b-0 lg:border-r border-white/60">
                   <div className="lead-blob absolute -top-24 -left-20 w-72 h-72 bg-sky-400/35" />
-                  <div className="lead-blob absolute -bottom-28 -right-16 w-80 h-80 bg-pink-400/30 [animation-delay:-6s]" />
-                  <div className="lead-blob absolute top-1/3 left-1/3 w-52 h-52 bg-violet-400/25 [animation-delay:-11s]" />
+                  <div className="lead-blob absolute -bottom-28 -right-16 w-80 h-80 bg-pink-400/30" />
 
                   <div className="relative">
                     <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">{t.panelTitle}</h3>
@@ -397,19 +377,15 @@ const LeadForm: React.FC = () => {
                       {t.perks.map((perk, i) => {
                         const Icon = [Clock, Sparkles, ShieldCheck][i] || Check;
                         return (
-                          <motion.li
+                          <li
                             key={perk}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.2 + i * 0.12, duration: 0.6, ease: EASE }}
                             className="flex items-center gap-3 glass-pill rounded-2xl px-4 py-3"
                           >
                             <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-violet-500 text-white flex items-center justify-center shadow-[0_0_16px_rgba(56,189,248,0.5)] shrink-0">
                               <Icon size={17} />
                             </span>
                             <span className="text-sm font-semibold text-slate-700">{perk}</span>
-                          </motion.li>
+                          </li>
                         );
                       })}
                     </ul>
@@ -443,11 +419,7 @@ const LeadForm: React.FC = () => {
                       >
                         <SuccessBurst />
                         <div className="relative mb-8">
-                          <motion.div
-                            className="absolute -inset-6 rounded-full bg-gradient-to-tr from-emerald-400/40 via-sky-400/30 to-violet-500/40 blur-2xl"
-                            animate={{ scale: [1, 1.15, 1], opacity: [0.7, 1, 0.7] }}
-                            transition={{ duration: 3, repeat: Infinity }}
-                          />
+                          <div className="absolute -inset-6 rounded-full bg-gradient-to-tr from-emerald-400/40 via-sky-400/30 to-violet-500/40 blur-2xl" />
                           <motion.div
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
@@ -714,7 +686,7 @@ const LeadForm: React.FC = () => {
                   </AnimatePresence>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </FadeUp>
       </div>

@@ -6,18 +6,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/translations';
 import { SectionHeading, StaggerContainer, StaggerItem, TiltCard } from './Animations';
 
-import scanforgeImg from '../assets/ScanForge.jpg';
-import fortexImg from '../assets/Fortex Oil Corporate.jpg';
-import portfolioImg from '../assets/Mening Birinchi Portfoliom.png';
-import phoneMarketImg from "../assets/Telefon va Aksessuarlar Do'koni.jpeg";
-import wearMarketImg from '../assets/Oline Wear Market.png';
-import carsSalonImg from '../assets/Onlayn Avtosalon.jpg';
-import schoolSysImg from '../assets/School management system.png';
-import notepadImg from '../assets/Notepad Pro Web App.jpg';
-import tahqiqImg from '../assets/Tahqiq Platform.jpeg';
-import iqubImg from '../assets/Iqub Qurilish Sanoati uchun maxsus platforma.jpg';
-import qulupnayImg from '../assets/Qulupnay.uz Shrinliklar tayyorlaydigan korhona uchun platforma.jpg';
-import freelanceImg from '../assets/Freelance & Freelancer.png';
 
 const projects: Project[] = [
   {
@@ -54,7 +42,7 @@ const projects: Project[] = [
     category: 'Asboblar / Web App',
     categoryEn: 'Tools / Web App',
     status: 'live',
-    image: scanforgeImg,
+    accent: 'from-cyan-400 via-sky-500 to-indigo-600',
     description: 'Brauzerda yuqori sifatli va sozlanuvchi QR kodlar yaratuvchi zamonaviy veb-platforma. Apple uslubidagi glassmorphism dizayn, maxsus gradientlar va tezkor eksport.',
     descriptionEn: 'A modern browser-based web application for creating beautiful, high-quality, customizable QR codes. Features Apple-inspired glass design, custom gradients, and instant export.',
     tech: ['React', 'TypeScript', 'Tailwind', 'Canvas', 'Vite']
@@ -67,7 +55,7 @@ const projects: Project[] = [
     category: 'Biznes',
     categoryEn: 'Business',
     status: 'live',
-    image: fortexImg,
+    accent: 'from-amber-400 via-orange-500 to-rose-500',
     description: 'Neft va gaz sanoati uchun ishlab chiqilgan zamonaviy va informativ korporativ veb-sayt.',
     descriptionEn: 'A modern and informative corporate website engineered for the oil and gas industry.',
     tech: ['React', 'Tailwind', 'Animation']
@@ -80,7 +68,7 @@ const projects: Project[] = [
     category: 'Shaxsiy',
     categoryEn: 'Personal',
     status: 'live',
-    image: portfolioImg,
+    accent: 'from-emerald-400 via-teal-500 to-cyan-600',
     description: 'HTML va CSS yordamida yaratilgan ilk shaxsiy veb-sayt. Oddiy, ammo samarali dizayn.',
     descriptionEn: 'My first personal website built using pure HTML & CSS. Simple yet effective design.',
     tech: ['HTML', 'CSS']
@@ -93,7 +81,7 @@ const projects: Project[] = [
     category: 'E-Commerce',
     categoryEn: 'E-Commerce',
     status: 'live',
-    image: phoneMarketImg, 
+    accent: 'from-blue-500 via-indigo-500 to-purple-600', 
     description: 'Mobil qurilmalar va aksessuarlar sotuvi uchun moslashuvchan interfeysga ega onlayn do\'kon.',
     descriptionEn: 'An e-commerce store with responsive UI for selling mobile devices and tech accessories.',
     tech: ['JS', 'Bootstrap', 'E-com']
@@ -106,7 +94,7 @@ const projects: Project[] = [
     category: 'E-Commerce',
     categoryEn: 'E-Commerce',
     status: 'live',
-    image: wearMarketImg,
+    accent: 'from-rose-400 via-pink-500 to-fuchsia-600',
     description: 'Zamonaviy kiyim-kechaklar uchun minimalist dizayndagi onlayn savdo platformasi.',
     descriptionEn: 'A minimalist online retail marketplace designed for trendy clothing and fashion.',
     tech: ['React', 'Tailwind', 'UI/UX']
@@ -118,8 +106,8 @@ const projects: Project[] = [
     url: 'https://cars-salon-7cib.vercel.app/', 
     category: 'Biznes',
     categoryEn: 'Business',
-    status: 'live', 
-    image: carsSalonImg,
+    status: 'live',
+    accent: 'from-slate-500 via-indigo-700 to-slate-900', 
     description: 'Premium avtomobillar savdosi va ijarasi uchun mo\'ljallangan boshqaruv paneli va vitrina.',
     descriptionEn: 'Showcase storefront and management dashboard designed for luxury car sales and rentals.',
     tech: ['Vercel', 'React', 'Dashboard']
@@ -132,7 +120,7 @@ const projects: Project[] = [
     category: 'Ta\'lim',
     categoryEn: 'Education',
     status: 'live',
-    image: schoolSysImg,
+    accent: 'from-lime-400 via-emerald-500 to-teal-600',
     description: 'O\'quvchilar davomati, baholar va jadvallarni nazorat qilish uchun maxsus CRM tizimi.',
     descriptionEn: 'Custom educational CRM system for tracking student attendance, grades, and schedules.',
     tech: ['CRM', 'Analytics', 'Admin']
@@ -145,7 +133,7 @@ const projects: Project[] = [
     category: 'Marketing',
     categoryEn: 'Marketing',
     status: 'live',
-    image: 'https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&q=80&w=800',
+    accent: 'from-orange-400 via-pink-500 to-purple-600',
     description: 'Ijtimoiy tarmoqlar uchun raqamli marketing kampaniyasi va vizual materiallar.',
     descriptionEn: 'Digital marketing campaign and visual assets developed for social media advertising.',
     tech: ['Telegram', 'Ads', 'Design']
@@ -158,7 +146,7 @@ const projects: Project[] = [
     category: 'Tools',
     categoryEn: 'Tools',
     status: 'live',
-    image: notepadImg,
+    accent: 'from-yellow-400 via-amber-500 to-orange-500',
     description: 'Brauzerda ishlovchi, ma\'lumotlarni local storage da saqlovchi tezkor qaydlar ilovasi.',
     descriptionEn: 'A fast browser-based note-taking app that stores and synchronizes data via LocalStorage.',
     tech: ['JavaScript', 'LocalStorage', 'PWA']
@@ -171,7 +159,7 @@ const projects: Project[] = [
     category: 'Platforma',
     categoryEn: 'Platform',
     status: 'live',
-    image: tahqiqImg,
+    accent: 'from-teal-400 via-cyan-500 to-blue-600',
     description: 'Zamonaviy tadqiqotlar va professional faoliyat uchun maxsus ishlab chiqilgan platforma.',
     descriptionEn: 'Specialized platform crafted for contemporary scientific research and professional projects.',
     tech: ['React', 'Tailwind', 'i18next']
@@ -184,7 +172,7 @@ const projects: Project[] = [
     category: 'Biznes',
     categoryEn: 'Business',
     status: 'live',
-    image: iqubImg,
+    accent: 'from-orange-500 via-red-500 to-rose-700',
     description: 'Qurilish sanoati korxonalari uchun maxsus veb platforma.',
     descriptionEn: 'Dedicated web portal tailored for construction industry enterprises and contractors.',
     tech: ['React', 'Tailwind', 'UI/UX']
@@ -197,7 +185,7 @@ const projects: Project[] = [
     category: 'E-Commerce',
     categoryEn: 'E-Commerce',
     status: 'live',
-    image: qulupnayImg,
+    accent: 'from-red-400 via-rose-500 to-pink-500',
     description: 'Shirinliklar tayyorlaydigan korxona uchun onlayn buyurtma platformasi.',
     descriptionEn: 'Online ordering web shop engineered for a confectionery and pastry enterprise.',
     tech: ['React', 'E-Commerce', 'Vercel']
@@ -210,7 +198,7 @@ const projects: Project[] = [
     category: 'Platforma',
     categoryEn: 'Platform',
     status: 'live',
-    image: freelanceImg,
+    accent: 'from-violet-500 via-purple-600 to-indigo-700',
     description: 'Frilanserlar va mijozlarni bog\'lovchi professional ishlash platformasi.',
     descriptionEn: 'A collaborative freelance marketplace connecting independent talents with global clients.',
     tech: ['React', 'Dashboard', 'Firebase']
@@ -218,23 +206,24 @@ const projects: Project[] = [
 ];
 
 // Rasmi yo'q loyihalar uchun animatsion "brauzer" muqova
-const GeneratedCover: React.FC<{ project: Project }> = ({ project }) => {
+const GeneratedCover: React.FC<{ project: Project; title?: string }> = ({ project, title = project.title }) => {
   const domain = project.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  const size = title.length <= 14 ? 'text-2xl' : title.length <= 22 ? 'text-xl' : 'text-lg';
   return (
     <div className={`relative w-full h-full bg-gradient-to-br ${project.accent || 'from-sky-400 via-violet-500 to-pink-500'} overflow-hidden`}>
-      <div className="absolute -top-10 -left-10 w-48 h-48 bg-white/30 blur-2xl animate-blob" style={{ borderRadius: '42% 58% 61% 39% / 45% 39% 61% 55%' }}></div>
-      <div className="absolute -bottom-12 -right-8 w-56 h-56 bg-white/20 blur-2xl animate-blob" style={{ animationDelay: '-3s', borderRadius: '68% 32% 38% 62% / 55% 64% 36% 45%' }}></div>
+      <div className="absolute -top-10 -left-10 w-48 h-48 bg-white/30 blur-2xl" style={{ borderRadius: '42% 58% 61% 39% / 45% 39% 61% 55%' }}></div>
+      <div className="absolute -bottom-12 -right-8 w-56 h-56 bg-white/20 blur-2xl" style={{ borderRadius: '68% 32% 38% 62% / 55% 64% 36% 45%' }}></div>
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-      <div className="absolute inset-x-6 top-6 bottom-0 rounded-t-2xl bg-white/20 backdrop-blur-xl border border-white/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] transition-transform duration-700 group-hover:-translate-y-2">
+      <div className="absolute inset-x-6 top-6 bottom-0 rounded-t-2xl bg-white/20 border border-white/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] transition-transform duration-700 group-hover:-translate-y-2">
         <div className="flex items-center gap-1.5 px-4 py-3 border-b border-white/30">
           <span className="w-2.5 h-2.5 rounded-full bg-white/80"></span>
           <span className="w-2.5 h-2.5 rounded-full bg-white/60"></span>
           <span className="w-2.5 h-2.5 rounded-full bg-white/40"></span>
           <span className="ml-3 flex-1 h-5 rounded-full bg-white/30 text-[10px] text-white/90 font-medium flex items-center px-3 truncate">{domain}</span>
         </div>
-        <div className="flex flex-col items-center justify-center h-[calc(100%-44px)] text-white">
-          <Globe size={30} className="mb-2 drop-shadow-[0_0_12px_rgba(255,255,255,0.9)] animate-[spin_12s_linear_infinite]" />
-          <span className="text-2xl font-black tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.25)]">{project.title}</span>
+        <div className="flex flex-col items-center justify-center h-[calc(100%-44px)] px-5 text-white text-center">
+          <Globe size={30} className="mb-2 shrink-0 drop-shadow-[0_0_12px_rgba(255,255,255,0.9)]" />
+          <span className={`${size} font-black tracking-tight leading-tight line-clamp-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.25)]`}>{title}</span>
         </div>
       </div>
     </div>
@@ -279,7 +268,7 @@ const Projects: React.FC = () => {
                   className="group glass-card rounded-[2rem] overflow-hidden p-2 flex flex-col h-full relative"
                 >
                   {/* Liquid Hover Blob */}
-                  <div className="absolute -inset-full bg-gradient-to-tr from-sky-500/30 to-pink-500/30 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none group-hover:animate-blob"></div>
+                  <div className="absolute -inset-full bg-gradient-to-tr from-sky-500/30 to-pink-500/30 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                   <div className="relative h-52 overflow-hidden rounded-[1.6rem]">
                     <a 
                       href={project.url} 
@@ -289,16 +278,7 @@ const Projects: React.FC = () => {
                       className="block w-full h-full cursor-pointer"
                     >
                         <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-colors z-10"></div>
-                        {project.image ? (
-                          <img
-                              src={project.image}
-                              alt={getTitle(project)}
-                              loading="lazy"
-                              className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                          />
-                        ) : (
-                          <GeneratedCover project={project} />
-                        )}
+                        <GeneratedCover project={project} title={getTitle(project)} />
                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
                             <span className="bg-white/70 backdrop-blur px-4 py-2 rounded-full text-slate-800 font-medium border border-white/80 flex items-center gap-2 shadow-lg">
                                 <Eye size={16} /> {t.viewAction}
@@ -307,7 +287,7 @@ const Projects: React.FC = () => {
                     </a>
 
                     <div className="absolute top-4 right-4 z-20 bg-white/70 backdrop-blur-md px-3 py-1 rounded-full text-xs font-medium border border-white/50 text-slate-800 pointer-events-none shadow-sm flex items-center gap-1.5">
-                      {(project.id === 13 || !project.image) && <Sparkles size={12} className="text-amber-500 animate-pulse" />}
+                      <Sparkles size={12} className="text-amber-500" />
                       <span>{getCat(project)}</span>
                     </div>
                   </div>
@@ -372,11 +352,7 @@ const Projects: React.FC = () => {
               className="relative w-full max-w-2xl glass-card rounded-[2rem] overflow-hidden shadow-2xl z-10 flex flex-col max-h-[90vh]"
             >
               <div className="relative h-64 shrink-0">
-                 {selectedDetails.image ? (
-                   <img src={selectedDetails.image} className="w-full h-full object-cover" alt="Preview" />
-                 ) : (
-                   <GeneratedCover project={selectedDetails} />
-                 )}
+                 <GeneratedCover project={selectedDetails} title={getTitle(selectedDetails)} />
                  <div className="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent"></div>
               </div>
 
@@ -446,11 +422,7 @@ const Projects: React.FC = () => {
                {/* Browser Content */}
                <div className="flex-1 overflow-y-auto bg-gray-100 relative">
                   <div className="absolute inset-0">
-                      <img 
-                          src={simulationProject.image} 
-                          alt="Website Preview" 
-                          className="w-full h-auto min-h-full object-cover object-top"
-                      />
+                      <GeneratedCover project={simulationProject} title={getTitle(simulationProject)} />
                       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[90%] md:w-auto bg-slate-900/90 text-white px-6 py-4 rounded-xl backdrop-blur-md border border-red-500/30 shadow-2xl flex flex-col items-center gap-2 animate-in fade-in slide-in-from-top-4 duration-700">
                           <div className="flex items-center gap-2 text-amber-400 font-bold">
                              <AlertCircle size={20} />

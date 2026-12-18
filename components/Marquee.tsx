@@ -8,12 +8,12 @@ const items = [
 
 const Marquee: React.FC = () => (
   <section aria-hidden className="py-10 relative z-10">
-    <div className="marquee-mask overflow-hidden">
-      <div className="marquee-track flex w-max gap-4">
-        {[...items, ...items].map((item, i) => (
+    <div className="max-w-6xl mx-auto px-4">
+      <div className="flex flex-wrap justify-center gap-3">
+        {items.map((item, i) => (
           <span
             key={i}
-            className="glass-pill shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold tracking-wide text-slate-700"
+            className="glass-pill shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold tracking-wide text-slate-700"
           >
             <Sparkles size={14} className={i % 3 === 0 ? 'text-sky-500' : i % 3 === 1 ? 'text-violet-500' : 'text-pink-500'} />
             {item}

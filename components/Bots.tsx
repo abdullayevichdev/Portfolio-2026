@@ -38,7 +38,7 @@ const Bots: React.FC = () => {
                     className="group relative glass-card rounded-[2rem] p-1 h-full flex overflow-hidden cursor-pointer"
                   >
                     {/* Liquid Hover Blob */}
-                    <div className="absolute -inset-full bg-gradient-to-tr from-sky-400/30 via-violet-400/20 to-pink-400/30 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none group-hover:animate-blob"></div>
+                    <div className="absolute -inset-full bg-gradient-to-tr from-sky-400/30 via-violet-400/20 to-pink-400/30 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
 
                     <div className="relative h-full w-full rounded-[1.8rem] p-8 flex flex-col overflow-hidden z-10">
                       <div className="absolute top-0 right-0 w-32 h-32 opacity-10 group-hover:opacity-25 group-hover:rotate-12 transition-all duration-700 pointer-events-none">
@@ -50,7 +50,7 @@ const Bots: React.FC = () => {
                           <Icon className="text-white" size={26} />
                         </div>
                         {isNew && (
-                          <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white bg-gradient-to-r from-pink-500 to-violet-500 shadow-[0_0_18px_rgba(236,72,153,0.6)] animate-pulse">
+                          <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white bg-gradient-to-r from-pink-500 to-violet-500 shadow-[0_0_18px_rgba(236,72,153,0.6)]">
                             New
                           </span>
                         )}
