@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Globe } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/translations';
-import logo from '../assets/logo.jpg';
+import logo from '../assets/logo-sm.webp';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar: React.FC = () => {
@@ -82,7 +82,7 @@ const Navbar: React.FC = () => {
           <div className="relative">
             <div className="absolute -inset-1 bg-gradient-to-r from-sky-500 to-pink-500 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-300"></div>
             <div className="relative flex items-center justify-center w-10 h-10 rounded-lg overflow-hidden bg-white shadow-xl transition-transform group-hover:scale-110 duration-300">
-              <img src={logo} alt="Abdulhay Logo" className="w-full h-full object-cover" />
+              <img src={logo} alt="Abdulhay Logo" width="40" height="40" decoding="async" className="w-full h-full object-cover" />
             </div>
           </div>
           <div className="flex flex-col leading-tight">

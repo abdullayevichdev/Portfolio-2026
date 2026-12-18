@@ -3,7 +3,6 @@ import { Code2, Palette, Database, Layout, Smartphone, Zap } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/translations';
 import { Skill } from '../types';
-import { motion } from 'framer-motion';
 import { SectionHeading } from './Animations';
 
 const skills: Skill[] = [
@@ -37,15 +36,11 @@ const Skills: React.FC = () => {
                 </span>
               </div>
               <div className="h-2 w-full bg-white/50 rounded-full shadow-inner border border-white/70">
-                <motion.div 
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+                <div 
+                    style={{ width: `${skill.level}%` }}
                     className="h-full bg-gradient-to-r from-sky-400 via-violet-400 to-pink-400 rounded-full relative overflow-hidden shadow-[0_0_14px_rgba(139,92,246,0.6)]"
                 >
-                    <div className="absolute inset-0 bg-[linear-gradient(110deg,transparent_30%,rgba(255,255,255,0.7)_50%,transparent_70%)] bg-[length:200%_100%] animate-shimmer"></div>
-                </motion.div>
+                </div>
               </div>
             </div>
           ))}

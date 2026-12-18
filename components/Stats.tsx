@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/translations';
 import { Stat } from '../types';
@@ -32,11 +31,7 @@ const Stats: React.FC = () => {
 
 const CounterItem: React.FC<{ stat: Stat; delay: number }> = ({ stat, delay }) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay }}
+    <div
       className="text-center px-4 md:px-12 flex flex-col items-center justify-center py-4 md:py-0"
     >
       <div className="text-5xl md:text-6xl lg:text-7xl font-black mb-3 tracking-tight text-shimmer">
@@ -45,7 +40,7 @@ const CounterItem: React.FC<{ stat: Stat; delay: number }> = ({ stat, delay }) =
       <p className="text-slate-500 text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold">
         {stat.label}
       </p>
-    </motion.div>
+    </div>
   );
 };
 

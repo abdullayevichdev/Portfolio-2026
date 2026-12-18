@@ -1,6 +1,5 @@
 import React from 'react';
 import { Sparkles, Code2, MapPin } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/translations';
 import { FadeUp } from './Animations';
@@ -17,11 +16,7 @@ const About: React.FC = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Image Column */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease: "easeOut" }}
+          <div 
             className="relative flex justify-center"
           >
              {/* Complex Frame Design */}
@@ -35,7 +30,9 @@ const About: React.FC = () => {
                     <div className="relative rounded-[2rem] sm:rounded-[3rem] overflow-hidden aspect-[4/5]">
                         <img 
                             src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" 
-                            alt="Professional Coding Setup" 
+                            alt="Professional Coding Setup"
+                            loading="lazy"
+                            decoding="async" 
                             className="w-full h-full object-cover transform transition-transform duration-1000 group-hover:scale-105"
                         />
                         {/* Overlay Gradient */}
@@ -44,11 +41,8 @@ const About: React.FC = () => {
                 </div>
 
                 {/* Floating Info Badges */}
-                <motion.div 
-                    initial={{ x: 30, opacity: 0 }}
-                    whileInView={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.5 }}
-                    className="float-slow absolute -right-4 sm:-right-8 top-8 sm:top-12 glass-card py-2.5 px-4 sm:py-4 sm:px-6 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-3 border border-white/80 shadow-2xl z-20"
+                <div 
+                    className="absolute -right-4 sm:-right-8 top-8 sm:top-12 glass-card py-2.5 px-4 sm:py-4 sm:px-6 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-3 border border-white/80 shadow-2xl z-20"
                 >
                     <div className="p-2 sm:p-2.5 bg-sky-100 rounded-lg sm:rounded-xl">
                         <Code2 className="text-sky-500" size={18} />
@@ -57,13 +51,10 @@ const About: React.FC = () => {
                         <p className="text-[8px] sm:text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-0.5">{t.eduLabel}</p>
                         <p className="text-xs sm:text-base font-bold text-slate-800">{t.eduValue}</p>
                     </div>
-                </motion.div>
+                </div>
 
-                <motion.div 
-                    initial={{ x: -30, opacity: 0 }}
-                    whileInView={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.7 }}
-                    className="float-slower absolute -left-4 sm:-left-8 bottom-8 sm:bottom-12 glass-card py-2.5 px-4 sm:py-4 sm:px-6 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-3 border border-white/80 shadow-2xl z-20"
+                <div 
+                    className="absolute -left-4 sm:-left-8 bottom-8 sm:bottom-12 glass-card py-2.5 px-4 sm:py-4 sm:px-6 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-3 border border-white/80 shadow-2xl z-20"
                 >
                     <div className="p-2 sm:p-2.5 bg-pink-100 rounded-lg sm:rounded-xl">
                         <MapPin className="text-pink-500" size={18} />
@@ -72,9 +63,9 @@ const About: React.FC = () => {
                         <p className="text-[8px] sm:text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-0.5">{t.locLabel}</p>
                         <p className="text-xs sm:text-base font-bold text-slate-800">{t.locValue}</p>
                     </div>
-                </motion.div>
+                </div>
              </div>
-          </motion.div>
+          </div>
 
           {/* Text Column */}
           <div className="relative mt-12 lg:mt-0">
@@ -108,11 +99,11 @@ const About: React.FC = () => {
             <FadeUp delay={0.6}>
                 <div className="mt-12 flex flex-wrap gap-4">
                    <div className="glass-pill flex items-center gap-3 px-6 py-3 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(56,189,248,0.4)]">
-                       <div className="w-2 h-2 rounded-full bg-pink-500 shadow-[0_0_10px_rgba(236,72,153,0.9)] animate-pulse"></div>
+                       <div className="w-2 h-2 rounded-full bg-pink-500 shadow-[0_0_10px_rgba(236,72,153,0.9)]"></div>
                        <span className="text-sm font-bold text-slate-700 tracking-wide uppercase">{t.tagRole}</span>
                    </div>
                    <div className="glass-pill flex items-center gap-3 px-6 py-3 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(56,189,248,0.4)]">
-                       <div className="w-2 h-2 rounded-full bg-sky-500 shadow-[0_0_10px_rgba(14,165,233,0.9)] animate-pulse"></div>
+                       <div className="w-2 h-2 rounded-full bg-sky-500 shadow-[0_0_10px_rgba(14,165,233,0.9)]"></div>
                        <span className="text-sm font-bold text-slate-700 tracking-wide uppercase">{t.tagSchool}</span>
                    </div>
                 </div>

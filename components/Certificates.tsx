@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Award, ExternalLink, Sparkles, Download } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations/translations';
@@ -29,11 +28,7 @@ const Certificates: React.FC = () => {
         </div>
 
         <div className="flex justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+          <div
             className="group relative w-full max-w-4xl"
           >
             {/* Decorative Background Glow */}
@@ -46,30 +41,28 @@ const Certificates: React.FC = () => {
                 <img
                   src={CertificateImg}
                   alt="Frontend Development Certificate"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto transform transition-transform duration-700 group-hover:scale-[1.02]"
                 />
 
                 {/* Hover Overlay */}
                 <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center gap-4">
-                  <motion.a
+                  <a
                     href={CertificateImg}
                     download="Frontend_Certificate.jpg"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
                     className="w-14 h-14 rounded-full bg-white text-slate-900 flex items-center justify-center shadow-2xl cursor-pointer"
                     title={t.download}
                   >
                     <Download size={24} />
-                  </motion.a>
-                  <motion.button
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
+                  </a>
+                  <button
                     onClick={() => window.open(CertificateImg, '_blank')}
                     className="w-14 h-14 rounded-full bg-sky-500 text-white flex items-center justify-center shadow-2xl cursor-pointer"
                     title={t.zoom}
                   >
                     <ExternalLink size={24} />
-                  </motion.button>
+                  </button>
                 </div>
               </div>
 
@@ -97,10 +90,10 @@ const Certificates: React.FC = () => {
             </div>
 
             {/* Sparkles Effect */}
-            <div className="absolute -top-4 -right-4 p-4 bg-white rounded-full shadow-xl text-yellow-400 animate-bounce">
+            <div className="absolute -top-4 -right-4 p-4 bg-white rounded-full shadow-xl text-yellow-400">
               <Sparkles size={24} />
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
